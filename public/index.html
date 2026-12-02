@@ -417,6 +417,40 @@ input[type=file]{padding:.7rem}
 .pcard p{white-space:pre-wrap;margin:.5rem 0 .8rem}
 @media(max-width:900px){.preq .pg,.preq .row{grid-template-columns:1fr}}
 
+/* event sign-ups */
+.regline{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;margin-top:.7rem}
+.mini.go{background:var(--green);color:#fff;border-color:var(--green);padding:.55rem 1.2rem;font-size:.82rem}
+.mini.go:hover{background:var(--clay);border-color:var(--clay)}
+.spots{font-size:.78rem;font-weight:700;color:var(--clay)}
+.chip{font-size:.7rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:.35rem .8rem;border-radius:99px;white-space:nowrap}
+.chip.ok{background:rgba(29,74,59,.12);color:var(--green2)}
+.chip.full{background:var(--clay);color:#fff}
+.rm{position:fixed;inset:0;z-index:95;background:rgba(8,22,17,.62);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);display:grid;place-items:center;padding:1rem;animation:rmfade .3s ease both}
+.rmc{position:relative;background:var(--paper);border-radius:28px;width:min(520px,100%);max-height:calc(100svh - 2rem);overflow:auto;padding:clamp(1.5rem,4vw,2.3rem);box-shadow:0 40px 90px rgba(0,0,0,.35);animation:rmin .5s var(--ease) both}
+.rmc h3{font-size:clamp(1.6rem,4vw,2.1rem);margin:.6rem 2.6rem .3rem 0}
+.rmc .rmd{color:var(--mute);font-size:.92rem;margin-bottom:1.2rem}
+.rmc form{background:transparent;border:0;padding:0}
+.rmc form .btn{justify-self:start}
+.rmc .x{position:absolute;top:14px;right:14px;width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:#fff;font-size:1.4rem;line-height:1;cursor:pointer;transition:.25s;color:var(--ink)}
+.rmc .x:hover{background:var(--green);color:#fff}
+.rmok{text-align:center;padding:.6rem 0 .2rem}
+.rmok h3{margin:.4rem 0 .3rem}
+.rmok p{color:var(--mute)}
+.rmok .ap{width:110px;height:110px}
+.rmok .btn{margin-top:1.2rem}
+@keyframes rmfade{from{opacity:0}}
+@keyframes rmin{from{opacity:0;transform:translateY(26px) scale(.97)}}
+.chkl{display:flex!important;align-items:center;gap:.6rem;font-size:.9rem;align-self:end;padding:.9rem 0}
+.chkl input{width:20px;height:20px;margin:0;accent-color:var(--green)}
+.upbox select{width:100%;margin-top:.4rem;padding:.9rem 1.05rem;border:1px solid var(--line);border-radius:14px;font:inherit;font-size:1rem;background:#fff}
+.arow.ev .sg{font-size:.78rem;font-weight:700;color:var(--mute);margin-top:.15rem}
+.arow.ev .sg.on{color:var(--green2)}
+.regp{background:var(--ivory);border:1px solid var(--line);border-radius:20px;padding:1rem 1.1rem;margin:.6rem 0 .8rem}
+.regctl{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin-bottom:.4rem}
+.capl{display:flex;align-items:center;gap:.5rem;font-size:.8rem}
+.capl input{width:110px;margin:0;padding:.5rem .8rem}
+@media(max-width:480px){.rmc form .btn{width:100%}}
+
 @media(max-width:1060px){.menu{display:none}.burger{display:block}}
 @media(max-width:900px){
   .bento{grid-template-columns:1fr}
@@ -477,6 +511,28 @@ input[type=file]{padding:.7rem}
 </div>
 
 <div class="lb" id="lb" aria-hidden="true"><button class="x" id="lbx" aria-label="Close">&times;</button><button class="pv" id="lbp" aria-label="Previous">&lsaquo;</button><img id="lbi" alt=""><p id="lbc"></p><a id="lbl" target="_blank" rel="noopener" hidden>View on Facebook</a><button class="nx" id="lbn" aria-label="Next">&rsaquo;</button></div>
+<div class="rm" id="rm" hidden role="dialog" aria-modal="true" aria-labelledby="rmT">
+  <div class="rmc">
+    <button class="x" id="rmx" type="button" aria-label="Close">&times;</button>
+    <span class="tag">Register</span>
+    <h3 id="rmT"></h3>
+    <p class="rmd" id="rmD"></p>
+    <form id="rmForm" novalidate>
+      <label>Your name<input name="name" autocomplete="name" required maxlength="120"></label>
+      <label>Email<input type="email" name="email" autocomplete="email" required maxlength="254"></label>
+      <label>Parish / School (optional)<input name="parish" maxlength="160"></label>
+      <input class="hp" name="_gotcha" tabindex="-1" autocomplete="off">
+      <button class="btn dark" type="submit">Register <span class="ar">&rarr;</span></button>
+      <div class="msg" id="rmMsg" role="status"></div>
+    </form>
+    <div class="rmok" id="rmOk" hidden>
+      <svg class="ap" viewBox="0 0 120 120" aria-hidden="true"><circle class="apr" cx="60" cy="60" r="56"/><circle class="apr apr2" cx="60" cy="60" r="56"/><circle class="apc" cx="60" cy="60" r="46"/><path class="apk" d="M39 62 L54 77 L83 44"/></svg>
+      <h3>You're registered</h3>
+      <p id="rmOkD"></p>
+      <button class="btn dark" id="rmDone" type="button">Done</button>
+    </div>
+  </div>
+</div>
 <div id="home">
   <header class="hero" id="top">
     <div class="hero-card">
@@ -797,6 +853,7 @@ input[type=file]{padding:.7rem}
 
           <div id="tSend" hidden>
             <div class="upbox" id="sendForm">
+              <label>Send to<select id="sendTo"><option value="">All subscribers</option></select></label>
               <label>Subject<input id="sendSubj" maxlength="150"></label>
               <label>Message<textarea id="sendBody" rows="9"></textarea></label>
               <div class="mbtns"><button class="mini" id="sendTest" type="button">Send test to me</button><button class="btn dark" id="sendAll" type="button">Send to all</button></div>
@@ -810,6 +867,7 @@ input[type=file]{padding:.7rem}
             <form id="evForm" class="upbox">
               <div class="row3"><label>Date<input type="date" id="evDate" required></label><label>Title<input id="evTitle" required></label></div>
               <div class="row3"><label>Place<input id="evPlace"></label><label>Short note<input id="evNote"></label></div>
+              <div class="row3" id="evSignRow" hidden><label class="chkl"><input type="checkbox" id="evSign"> Allow sign-ups</label><label>Spots (optional)<input type="number" id="evCap" min="1" inputmode="numeric" placeholder="No limit"></label></div>
               <button class="btn dark" type="submit" style="justify-self:start">Add event <span class="ar">&rarr;</span></button>
             </form>
             <div id="aEv"></div>
@@ -858,19 +916,28 @@ const SUPABASE_URL="https://wbrstmaigzmtzsvdeavg.supabase.co";   // e.g. https:/
 const SUPABASE_KEY="sb_publishable_6nk2T3ptzLREULn-CiC8gQ_cA8nixTK";   // anon / public key (safe to put here, never the service_role key)
 // ------------------------------
 const SAMPLE=[{src:PHOTO,cap:"Rev. Fr. Manuel A. Ebuengan, Vocation Director"}];
-let GALLERY=SAMPLE.slice(),EVENTS=[];
+let GALLERY=SAMPLE.slice(),EVENTS=[],COUNTS={};
 const MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
 const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const LIVE=!!(SUPABASE_URL&&SUPABASE_KEY),SB=()=>SUPABASE_URL.replace(/\/$/,'');
 const g=$('gal'),evEl=$('evl');
 let UP=[];
+const myRegs=(()=>{try{return new Set(JSON.parse(localStorage.getItem('vregs')||'[]'))}catch{return new Set()}})();
+const saveRegs=()=>{try{localStorage.setItem('vregs',JSON.stringify([...myRegs]))}catch{}};
 const pad2=n=>String(n).padStart(2,'0'),ymd=d=>d.getFullYear()+pad2(d.getMonth()+1)+pad2(d.getDate());
-function renderEvents(){
+function renderEvents(instant){
   const today=new Date().setHours(0,0,0,0);
   UP=EVENTS.map(e=>({...e,d:new Date(e.date+"T00:00:00")})).filter(e=>!isNaN(e.d)&&e.d>=today).sort((a,b)=>a.d-b.d);
   const cd=e=>{const n=Math.round((e.d-today)/864e5);return n===0?'Today':n===1?'Tomorrow':'In '+n+' days'};
   const gcal=e=>{const en=new Date(e.d);en.setDate(en.getDate()+1);return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(e.title)+'&dates='+ymd(e.d)+'/'+ymd(en)+(e.place?'&location='+encodeURIComponent(e.place):'')+(e.note?'&details='+encodeURIComponent(e.note):'')};
-  evEl.innerHTML=UP.length?UP.map((e,i)=>`<div class="evc rv d${Math.min(i,3)}${i===0?' next':''}"><div class="dt"><div><b>${e.d.getDate()}</b><small>${MON[e.d.getMonth()]}</small></div></div><div><h3>${esc(e.title)}</h3><p>${esc(e.note)}</p><div class="cal"><a class="mini" href="${esc(gcal(e))}" target="_blank" rel="noopener">Google Calendar</a><button class="mini" data-ics="${i}" type="button">Apple / Outlook</button></div></div><div class="rt"><span class="cd">${cd(e)}</span><span class="pl">${esc(e.place)}</span></div></div>`).join(""):
+  const reg=e=>{
+    if(!e.open||e.id==null)return '';
+    const taken=COUNTS[e.id]||0,left=e.cap!=null?e.cap-taken:null,mine=myRegs.has(e.id);
+    const chip=mine?'<span class="chip ok">&#10003; Registered</span>':'';
+    if(left!==null&&left<=0)return `<div class="regline">${chip}<span class="chip full">Full</span></div>`;
+    return `<div class="regline">${chip}<button class="mini go" data-reg="${e.id}" type="button">${mine?'Register another':'Register'}</button>${left!==null?`<span class="spots">${left} ${left===1?'spot':'spots'} left</span>`:''}</div>`;
+  };
+  evEl.innerHTML=UP.length?UP.map((e,i)=>`<div class="evc rv${instant?' in':''} d${Math.min(i,3)}${i===0?' next':''}"><div class="dt"><div><b>${e.d.getDate()}</b><small>${MON[e.d.getMonth()]}</small></div></div><div><h3>${esc(e.title)}</h3><p>${esc(e.note)}</p><div class="cal"><a class="mini" href="${esc(gcal(e))}" target="_blank" rel="noopener">Google Calendar</a><button class="mini" data-ics="${i}" type="button">Apple / Outlook</button></div>${reg(e)}</div><div class="rt"><span class="cd">${cd(e)}</span><span class="pl">${esc(e.place)}</span></div></div>`).join(""):
   `<div class="empty rv"><h3>No events posted yet</h3></div>`;
   watch();
 }
@@ -880,6 +947,7 @@ function icsText(e){
   return ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Iba Diocesan Commission on Vocations//EN','BEGIN:VEVENT','UID:'+ymd(e.d)+'-'+Math.random().toString(36).slice(2)+'@vocations','DTSTAMP:'+new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d+/,''),'DTSTART;VALUE=DATE:'+ymd(e.d),'DTEND;VALUE=DATE:'+ymd(en),'SUMMARY:'+t(e.title),e.place?'LOCATION:'+t(e.place):'',e.note?'DESCRIPTION:'+t(e.note):'','END:VEVENT','END:VCALENDAR'].filter(Boolean).join('\r\n');
 }
 evEl.addEventListener('click',ev=>{
+  const rb=ev.target.closest('[data-reg]');if(rb){openReg(+rb.dataset.reg,rb);return}
   const b=ev.target.closest('[data-ics]');if(!b)return;const e=UP[+b.dataset.ics];if(!e)return;
   const u=URL.createObjectURL(new Blob([icsText(e)],{type:'text/calendar;charset=utf-8'})),a=document.createElement('a');
   a.href=u;a.download=(e.title||'event').replace(/[^a-z0-9]+/gi,'-').toLowerCase()+'.ics';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);
@@ -915,19 +983,31 @@ function renderDls(){
   watch();
 }
 $('newsMore').onclick=()=>{newsAll=!newsAll;renderNews()};
+async function loadCounts(){
+  try{
+    const r=await fetch(SB()+'/rest/v1/rpc/vocations_event_counts',{method:'POST',headers:{apikey:SUPABASE_KEY,'Content-Type':'application/json'},body:'{}'});
+    if(r.ok){const c={};(await r.json()).forEach(x=>c[x.event_id]=x.taken);COUNTS=c}
+  }catch{}
+}
 async function loadPublic(){
   if(!LIVE)return;
   const h={apikey:SUPABASE_KEY},get=p=>fetch(SB()+'/rest/v1/'+p,{headers:h});
   try{
     const [a,b,c,d,f]=await Promise.all([
       get('vocations_gallery?select=image_url,caption,link&order=created_at.desc&limit=12'),
-      get('vocations_events?select=event_date,title,place,note&order=event_date.asc'),
+      get('vocations_events?select=id,event_date,title,place,note,signup_open,capacity&order=event_date.asc'),
       get('vocations_intentions?select=image_url,month_label&order=created_at.desc'),
       get('vocations_news?select=title,body,image_url,created_at&order=created_at.desc'),
       get('vocations_downloads?select=title,file_url,file_name&order=created_at.desc')]);
     if(a.ok){const rows=(await a.json()).filter(r=>r.image_url);
       if(rows.length){GALLERY=rows.map(r=>({src:r.image_url,cap:r.caption||'',link:r.link||''}));renderGal(true)}else{GALLERY=SAMPLE.slice();renderGal(false)}}
-    if(b.ok){EVENTS=(await b.json()).map(r=>({date:r.event_date,title:r.title,place:r.place,note:r.note}));renderEvents()}
+    let evr=b;
+    if(!evr.ok)evr=await get('vocations_events?select=event_date,title,place,note&order=event_date.asc'); // sign-up columns not added yet
+    if(evr.ok){
+      EVENTS=(await evr.json()).map(r=>({id:r.id??null,date:r.event_date,title:r.title,place:r.place,note:r.note,open:!!r.signup_open,cap:r.capacity??null}));
+      if(EVENTS.some(e=>e.open))await loadCounts();
+      renderEvents();
+    }
     if(c.ok){INTENTS=(await c.json()).filter(r=>r.image_url);renderIntent()}
     if(d.ok){NEWS=await d.json();renderNews()}
     if(f.ok){DLS=(await f.json()).filter(r=>r.file_url);renderDls()}
@@ -1043,6 +1123,57 @@ $('subForm').addEventListener('submit',async e=>{
   if('serviceWorker' in navigator&&window.isSecureContext)navigator.serviceWorker.register('sw.js').catch(()=>{});
 })();
 
+// ---------- event sign-ups ----------
+let REG=null,regBack=null;
+const longD=d=>d.toLocaleDateString(undefined,{weekday:'long',year:'numeric',month:'long',day:'numeric'});
+function openReg(id,btn){
+  const e=UP.find(x=>x.id===id);if(!e)return;REG=e;regBack=btn;
+  $('rmT').textContent=e.title;$('rmD').textContent=longD(e.d)+(e.place?' · '+e.place:'');
+  const f=$('rmForm');f.hidden=false;$('rmOk').hidden=true;$('rmMsg').textContent='';$('rmMsg').className='msg';
+  $('rm').hidden=false;document.body.style.overflow='hidden';
+  setTimeout(()=>f.querySelector('[name=name]').focus(),60);
+}
+function closeReg(){
+  if($('rm').hidden)return;
+  const id=REG&&REG.id;$('rm').hidden=true;document.body.style.overflow='';REG=null;
+  const back=regBack&&document.contains(regBack)?regBack:document.querySelector('[data-reg="'+id+'"]');
+  if(back)back.focus();else{evEl.setAttribute('tabindex','-1');evEl.focus({preventScroll:true})}
+}
+$('rmx').onclick=closeReg;$('rmDone').onclick=closeReg;
+$('rm').addEventListener('click',e=>{if(e.target===$('rm'))closeReg()});
+document.addEventListener('keydown',e=>{
+  if($('rm').hidden)return;
+  if(e.key==='Escape'){closeReg();return}
+  if(e.key!=='Tab')return;
+  const f=[...$('rm').querySelectorAll('button,input:not(.hp),a[href]')].filter(x=>!x.closest('[hidden]')&&!x.disabled);
+  if(!f.length)return;const a=f[0],z=f[f.length-1];
+  if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}
+  else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}
+});
+$('rmForm').addEventListener('submit',async e=>{
+  e.preventDefault();const f=e.target,d=new FormData(f),m=$('rmMsg');
+  if(d.get('_gotcha'))return;
+  const nm=(d.get('name')||'').trim(),em=(d.get('email')||'').trim(),pa=(d.get('parish')||'').trim();
+  const bad=t=>{m.className='msg err';m.textContent=t};
+  if(!nm)return bad('Please enter your name.');
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em))return bad('Please enter a valid email.');
+  if(!LIVE||!REG)return bad('Sign-ups are not connected yet.');
+  const ev=REG,btn=f.querySelector('button[type=submit]');btn.disabled=true;m.className='msg';m.textContent='Registering...';
+  let v='';
+  try{
+    const r=await fetch(SB()+'/rest/v1/rpc/register_for_event',{method:'POST',headers:{apikey:SUPABASE_KEY,'Content-Type':'application/json'},body:JSON.stringify({p_event_id:ev.id,p_name:nm,p_email:em,p_parish:pa})});
+    v=r.ok?await r.json():'';
+  }catch{}
+  btn.disabled=false;
+  const M={duplicate:'This email is already registered for this event.',full:'Sorry, this event is already full.',closed:'Sign-ups for this event are closed.',not_found:'This event is no longer available.',invalid:'Please check your name and email.'};
+  if(v!=='ok'){bad(M[v]||'Could not register right now. Please try again.');if(v==='full'||v==='closed'||v==='not_found')loadPublic();return}
+  myRegs.add(ev.id);saveRegs();COUNTS[ev.id]=(COUNTS[ev.id]||0)+1;
+  $('rmOkD').textContent=ev.title+' · '+longD(ev.d);
+  m.textContent='';f.reset();f.hidden=true;$('rmOk').hidden=false;
+  renderEvents(true);
+  setTimeout(()=>$('rmDone').focus(),80);
+});
+
 // ---------- staff area ----------
 const S=$('staff');
 let session=null;try{session=JSON.parse(sessionStorage.getItem('vsess')||'null')}catch{}
@@ -1085,17 +1216,31 @@ async function loadAdmin(){
     const gr=await (await api('/rest/v1/vocations_gallery?select=*&order=created_at.desc')).json();
     $('aGal').innerHTML=gr.length?gr.map(p=>`<div class="arow"><img src="${esc(p.image_url)}" alt=""><input data-cap="${p.id}" value="${esc(p.caption)}" placeholder="Caption"><button class="mini" data-save="${p.id}" type="button">Save</button><button class="mini del" data-del="${p.id}" data-url="${esc(p.image_url)}" type="button">Delete</button></div>`).join(''):'<p class="muted">No photos yet. Upload the first one above.</p>';
     const ev=await (await api('/rest/v1/vocations_events?select=*&order=event_date.asc')).json();
-    $('aEv').innerHTML=ev.length?ev.map(x=>`<div class="arow ev"><div><b>${esc(x.title)}</b><span>${esc(x.event_date)}${x.place?' · '+esc(x.place):''}${x.note?' · '+esc(x.note):''}</span></div><button class="mini del" data-evdel="${x.id}" type="button">Delete</button></div>`).join(''):'<p class="muted">No events yet. Add one above.</p>';
+    const regs=await api('/rest/v1/vocations_registrations?select=*&order=created_at.asc').then(r=>r.json()).catch(()=>null);
+    SIGNUPS=Array.isArray(regs)&&(!ev.length||'signup_open' in ev[0]);
+    EVS=ev;REGS={};(Array.isArray(regs)?regs:[]).forEach(r=>(REGS[r.event_id]=REGS[r.event_id]||[]).push(r));
+    $('evSignRow').hidden=!SIGNUPS;
+    $('aEv').innerHTML=ev.length?ev.map(x=>{
+      const rs=REGS[x.id]||[],n=rs.length;
+      const sum=SIGNUPS&&(x.signup_open||n)?`<span class="sg${x.signup_open?' on':''}">${x.signup_open?'Sign-ups open':'Sign-ups closed'} · ${n}${x.capacity?' / '+x.capacity:''} signed up</span>`:'';
+      const row=`<div class="arow ev"><div><b>${esc(x.title)}</b><span>${esc(x.event_date)}${x.place?' · '+esc(x.place):''}${x.note?' · '+esc(x.note):''}</span>${sum}</div><div class="mbtns">${SIGNUPS?`<button class="mini" data-evp="${x.id}" type="button">Sign-ups${n?' ('+n+')':''}</button>`:''}<button class="mini del" data-evdel="${x.id}" data-n="${n}" type="button">Delete</button></div></div>`;
+      if(!SIGNUPS)return row;
+      return row+`<div class="regp" id="rp${x.id}"${OPENP.has(x.id)?'':' hidden'}><div class="regctl"><button class="mini${x.signup_open?'':' go'}" data-evtog="${x.id}" data-v="${x.signup_open?0:1}" type="button">${x.signup_open?'Close sign-ups':'Open sign-ups'}</button><label class="capl">Spots<input type="number" min="1" inputmode="numeric" data-capin="${x.id}" value="${x.capacity??''}" placeholder="No limit"></label><button class="mini" data-capsave="${x.id}" type="button">Save</button>${n?`<button class="mini" data-evcsv="${x.id}" type="button">Export CSV</button>`:''}</div>${n?rs.map(r=>`<div class="arow sm"><div><b>${esc(r.name)}</b><span>${esc(r.email)}${r.parish?' · '+esc(r.parish):''} · ${esc(fmtD(r.created_at))}</span></div><button class="mini del" data-regdel="${r.id}" type="button">Delete</button></div>`).join(''):'<p class="muted">No one has signed up yet.</p>'}</div>`;
+    }).join(''):'<p class="muted">No events yet. Add one above.</p>';
     const prs=await api('/rest/v1/vocations_prayers?select=*&order=created_at.desc').then(r=>r.json()).catch(()=>[]);
     const newP=prs.filter(x=>!x.prayed).length;$('tabPr').textContent='Prayer requests'+(newP?' ('+newP+' new)':'');
     $('aPr').innerHTML=prs.length?prs.map(x=>`<div class="pcard${x.prayed?' done':''}"><div class="mtop"><b>${esc(x.name||'Anonymous')}</b><span class="badge${x.prayed?' answered':''}">${x.prayed?'Prayed for':'New'}</span></div><div class="msub">${x.email?esc(x.email)+' · ':''}${esc(fmtD(x.created_at))}</div><p>${esc(x.request)}</p><div class="mbtns"><button class="mini" data-prtog="${x.id}" data-v="${x.prayed?0:1}" type="button">${x.prayed?'Mark as new':'Mark as prayed for'}</button><button class="mini del" data-prdel="${x.id}" type="button">Delete</button></div></div>`).join(''):'<p class="muted">No prayer requests yet.</p>';
     const upd=await api('/rest/v1/vocations_updates?select=*&order=created_at.desc&limit=20').then(r=>r.json()).catch(()=>[]);
-    $('aUpd').innerHTML=upd.length?'<h3 style="font-size:1.2rem;margin:1rem 0 .4rem">Sent</h3>'+upd.map(x=>`<div class="arow sm"><div><b>${esc(x.subject)}</b><span>${esc(fmtD(x.created_at))} · ${x.sent_count} sent</span></div><button class="mini del" data-upddel="${x.id}" type="button">Delete</button></div>`).join(''):'';
+    $('aUpd').innerHTML=upd.length?'<h3 style="font-size:1.2rem;margin:1rem 0 .4rem">Sent</h3>'+upd.map(x=>`<div class="arow sm"><div><b>${esc(x.subject)}</b><span>${esc(fmtD(x.created_at))} · ${x.sent_count} sent${audLabel(x.audience)}</span></div><button class="mini del" data-upddel="${x.id}" type="button">Delete</button></div>`).join(''):'';
     const [ints,nws,dls,subs]=await Promise.all(['vocations_intentions?select=*&order=created_at.desc','vocations_news?select=*&order=created_at.desc','vocations_downloads?select=*&order=created_at.desc','vocations_subscribers?select=*&order=created_at.desc'].map(p=>api('/rest/v1/'+p).then(r=>r.json()).catch(()=>[])));
     $('aInt').innerHTML=ints.length?ints.map(p=>`<div class="arow"><img src="${esc(p.image_url)}" alt=""><input data-ilab="${p.id}" value="${esc(p.month_label)}" placeholder="Month label"><button class="mini" data-intsave="${p.id}" type="button">Save</button><button class="mini del" data-intdel="${p.id}" data-url="${esc(p.image_url)}" type="button">Delete</button></div>`).join(''):'<p class="muted">No posters yet. Add the first one above. The newest one is shown on the site.</p>';
     $('aNews').innerHTML=nws.length?nws.map(n=>`<div class="arow ev"><div><b>${esc(n.title)}</b><span>${esc(fmtD(n.created_at))}${n.body?' · '+esc(n.body.slice(0,80)):''}</span></div><button class="mini del" data-newsdel="${n.id}" data-url="${esc(n.image_url||'')}" type="button">Delete</button></div>`).join(''):'<p class="muted">No posts yet. Add one above.</p>';
     $('aDl').innerHTML=dls.length?dls.map(d=>`<div class="arow dl"><div><b>${esc(d.title)}</b><span>${esc(d.file_name||'')}</span></div><button class="mini del" data-dldel="${d.id}" data-url="${esc(d.file_url)}" type="button">Delete</button></div>`).join(''):'<p class="muted">No files yet. Add one above.</p>';
-    SUBS=subs;$('sendAll').textContent='Send to all ('+subs.length+')';$('tabSub').textContent='Subscribers'+(subs.length?' ('+subs.length+')':'');$('subCount').textContent=subs.length+(subs.length===1?' subscriber':' subscribers');
+    SUBS=subs;
+    const keep=$('sendTo').value;
+    $('sendTo').innerHTML=`<option value="">All subscribers (${subs.length})</option>`+(SIGNUPS?EVS.filter(x=>(REGS[x.id]||[]).length).map(x=>`<option value="${x.id}">Signed up for: ${esc(x.title)} · ${esc(fmtD(x.event_date+'T00:00:00'))} (${REGS[x.id].length})</option>`).join(''):'');
+    if([...$('sendTo').options].some(o=>o.value===keep))$('sendTo').value=keep;
+    sendLabel();$('tabSub').textContent='Subscribers'+(subs.length?' ('+subs.length+')':'');$('subCount').textContent=subs.length+(subs.length===1?' subscriber':' subscribers');
     $('aSub').innerHTML=subs.length?subs.map(u=>`<div class="arow sm"><div><b>${esc(u.email)}</b><span>${esc(fmtD(u.created_at))}</span></div><button class="mini del" data-subdel="${u.id}" type="button">Delete</button></div>`).join(''):'<p class="muted">No subscribers yet.</p>';
     const ms=await (await api('/rest/v1/vocations_messages?select=*&order=created_at.desc')).json();
     const L={received:'New',reviewing:'Being reviewed',answered:'Answered'};
@@ -1103,14 +1248,25 @@ async function loadAdmin(){
     $('aMsgs').innerHTML=ms.length?ms.map(m=>`<div class="mcard"><div class="mtop"><b>${esc(m.name)}</b><span class="badge ${esc(m.status)}">${L[m.status]||esc(m.status)}</span></div><div class="msub">${esc(m.email)}${m.parish?' · '+esc(m.parish):''} · ${esc(m.code)} · ${esc(new Date(m.created_at).toLocaleDateString())}</div><p>${esc(m.message)}</p><select data-st="${m.id}"><option value="received"${m.status==='received'?' selected':''}>New</option><option value="reviewing"${m.status==='reviewing'?' selected':''}>Being reviewed</option><option value="answered"${m.status==='answered'?' selected':''}>Answered</option></select><textarea data-rp="${m.id}" placeholder="Reply note the visitor will see when they check their code">${esc(m.reply)}</textarea><div class="mbtns"><button class="mini" data-msave="${m.id}" type="button">Save</button><button class="mini del" data-mdel="${m.id}" type="button">Delete</button></div></div>`).join(''):'<p class="muted">No messages yet.</p>';
   }catch(e){say('amsg',e.message)}
 }
-let SUBS=[];
+let SUBS=[],SIGNUPS=false,EVS=[],REGS={};
+const OPENP=new Set();
+function sendLabel(){const v=$('sendTo').value,n=v?(REGS[v]||[]).length:SUBS.length;$('sendAll').textContent=v?'Send to '+n+' signed up':'Send to all ('+n+')'}
+$('sendTo').addEventListener('change',()=>{unsure($('sendAll'));sendLabel();say('amsg','')});
+function audLabel(a){if(!a||!String(a).startsWith('event:'))return '';const e=EVS.find(x=>String(x.id)===String(a).slice(6));return ' · to sign-ups for '+(e?esc(e.title):'a deleted event')}
+const csvCell=v=>{let t=String(v==null?'':v);if(/^[=+\-@\t\r]/.test(t))t="'"+t;return '"'+t.replace(/"/g,'""')+'"'};
+function dlCsv(name,rows){
+  const csv='﻿'+rows.map(r=>r.map(csvCell).join(',')).join('\r\n');
+  const u=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'})),a=document.createElement('a');
+  a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);
+}
 const JSONH={'Content-Type':'application/json',Prefer:'return=minimal'};
 const delStore=async u=>{const m=(u||'').split('/vocations-gallery/')[1];if(m)try{await api('/storage/v1/object/vocations-gallery/'+m,{method:'DELETE'})}catch{}};
-function sure(btn,label){ // two-tap confirm, no popups
-  if(btn.dataset.sure==='1')return true;
-  btn.dataset.sure='1';const t=btn.textContent;btn.textContent=label||'Tap again to delete';
-  setTimeout(()=>{btn.dataset.sure='';btn.textContent=t},3000);return false;
+function sure(btn,label){ // two-tap confirm, no popups; each confirmation is used once
+  if(btn.dataset.sure==='1'){unsure(btn);return true}
+  btn.dataset.sure='1';btn.dataset.label=btn.textContent;btn.textContent=label||'Tap again to delete';
+  btn._sureT=setTimeout(()=>unsure(btn),3000);return false;
 }
+function unsure(btn){if(!btn||btn.dataset.sure!=='1')return;clearTimeout(btn._sureT);btn.dataset.sure='';btn.textContent=btn.dataset.label||btn.textContent}
 $('stApp').addEventListener('click',async e=>{
   const b=e.target.closest('button');if(!b)return;
   try{
@@ -1163,23 +1319,47 @@ $('stApp').addEventListener('click',async e=>{
       await api('/rest/v1/vocations_updates?id=eq.'+b.dataset.upddel,{method:'DELETE'});
       say('amsg','Removed from the list.',true);loadAdmin();
     }else if(b.id==='sendTest'||b.id==='sendAll'){
-      const test=b.id==='sendTest',subj=$('sendSubj').value.trim(),body=$('sendBody').value.trim();
+      const test=b.id==='sendTest',subj=$('sendSubj').value.trim(),body=$('sendBody').value.trim(),to=$('sendTo').value,n=to?(REGS[to]||[]).length:SUBS.length;
       if(!subj||!body){say('amsg','Add a subject and a message first.');return}
-      if(!test&&!SUBS.length){say('amsg','There are no subscribers yet.');return}
-      if(!test&&!sure(b,'Tap again to send to '+SUBS.length))return;
+      if(!test&&!n){say('amsg',to?'No one has signed up for this event yet.':'There are no subscribers yet.');return}
+      if(!test&&!sure(b,'Tap again to send to '+n))return;
       b.disabled=true;say('amsg',test?'Sending test...':'Sending...',true);
+      const FN='/functions/v1/'+SEND_FN,JH={'Content-Type':'application/json'};
       try{
-        const r=await api('/functions/v1/'+SEND_FN,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({subject:subj,message:body,test})});
-        const d=await r.json();
-        say('amsg',test?'Test sent to your email.':'Sent to '+d.sent+(d.sent===1?' subscriber':' subscribers')+(d.failed?' ('+d.failed+' failed)':'')+'.',true);
+        if(!test&&to){ // older versions of the email function would send to every subscriber instead, so check first
+          let v=0;try{v=(await (await api(FN,{method:'POST',headers:JH,body:JSON.stringify({check:true})})).json()).v||0}catch{}
+          if(v<2)throw new Error('Update the email function first: paste the new send-update.ts into clever-api in Supabase, then press Deploy.');
+        }
+        const r=await api(FN,{method:'POST',headers:JH,body:JSON.stringify({subject:subj,message:body,test,event_id:to?Number(to):undefined})});
+        const d=await r.json(),who=to?(d.sent===1?' person':' people'):(d.sent===1?' subscriber':' subscribers');
+        say('amsg',test?'Test sent to your email.':'Sent to '+d.sent+who+(d.failed?' ('+d.failed+' failed)':'')+'.',true);
         if(!test){$('sendSubj').value='';$('sendBody').value='';loadAdmin()}
       }catch(err){say('amsg',err.message)}
       b.disabled=false;
     }else if(b.id==='subCsv'){
-      const csv='email,subscribed_on\r\n'+SUBS.map(u=>'"'+String(u.email).replace(/"/g,'""')+'",'+String(u.created_at).slice(0,10)).join('\r\n');
-      const u=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'})),a=document.createElement('a');a.href=u;a.download='vocations-subscribers.csv';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);
-    }else if(b.dataset.evdel){
+      dlCsv('vocations-subscribers.csv',[['email','subscribed_on'],...SUBS.map(u=>[u.email,String(u.created_at).slice(0,10)])]);
+    }else if(b.dataset.evp){
+      const id=+b.dataset.evp,p=$('rp'+id);if(!p)return;
+      p.hidden=!p.hidden;p.hidden?OPENP.delete(id):OPENP.add(id);
+    }else if(b.dataset.evtog){
+      const on=b.dataset.v==='1';
+      await api('/rest/v1/vocations_events?id=eq.'+b.dataset.evtog,{method:'PATCH',headers:JSONH,body:JSON.stringify({signup_open:on})});
+      say('amsg',on?'Sign-ups are open. A Register button now shows on this event.':'Sign-ups closed.',true);await loadAdmin();loadPublic();
+    }else if(b.dataset.capsave){
+      const raw=document.querySelector(`[data-capin="${b.dataset.capsave}"]`).value.trim(),c=raw?parseInt(raw,10):null;
+      if(raw&&!(c>0)){say('amsg','Spots must be a number above 0, or empty for no limit.');return}
+      await api('/rest/v1/vocations_events?id=eq.'+b.dataset.capsave,{method:'PATCH',headers:JSONH,body:JSON.stringify({capacity:c})});
+      say('amsg',c?'Saved: '+c+' spots.':'Saved: no limit.',true);await loadAdmin();loadPublic();
+    }else if(b.dataset.evcsv){
+      const e=EVS.find(x=>String(x.id)===b.dataset.evcsv)||{},rs=REGS[b.dataset.evcsv]||[];
+      dlCsv('signups-'+String(e.title||'event').replace(/[^a-z0-9]+/gi,'-').toLowerCase()+'.csv',[['name','email','parish_or_school','signed_up_on'],...rs.map(r=>[r.name,r.email,r.parish||'',String(r.created_at).slice(0,10)])]);
+    }else if(b.dataset.regdel){
       if(!sure(b))return;
+      await api('/rest/v1/vocations_registrations?id=eq.'+b.dataset.regdel,{method:'DELETE'});
+      say('amsg','Removed from the sign-ups.',true);await loadAdmin();loadPublic();
+    }else if(b.dataset.evdel){
+      const n=+b.dataset.n||0;
+      if(!sure(b,n?'Tap again (also deletes '+n+' sign-up'+(n===1?'':'s')+')':undefined))return;
       await api('/rest/v1/vocations_events?id=eq.'+b.dataset.evdel,{method:'DELETE'});
       say('amsg','Event deleted.',true);await loadAdmin();loadPublic();
     }
@@ -1249,7 +1429,10 @@ $('dlForm').addEventListener('submit',async e=>{
 $('evForm').addEventListener('submit',async e=>{
   e.preventDefault();
   try{
-    await api('/rest/v1/vocations_events',{method:'POST',headers:JSONH,body:JSON.stringify({event_date:$('evDate').value,title:$('evTitle').value.trim(),place:$('evPlace').value.trim(),note:$('evNote').value.trim()})});
+    const body={event_date:$('evDate').value,title:$('evTitle').value.trim(),place:$('evPlace').value.trim(),note:$('evNote').value.trim()};
+    if(!body.event_date||!body.title){say('amsg','Add a date and a title first.');return}
+    if(SIGNUPS&&$('evSign').checked){body.signup_open=true;const c=parseInt($('evCap').value,10);if(c>0)body.capacity=c}
+    await api('/rest/v1/vocations_events',{method:'POST',headers:JSONH,body:JSON.stringify(body)});
     $('evForm').reset();say('amsg','Event added.',true);await loadAdmin();loadPublic();
   }catch(err){say('amsg',err.message)}
 });
