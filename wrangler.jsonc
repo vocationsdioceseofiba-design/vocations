@@ -1,0 +1,9 @@
+{
+  // Cloudflare settings for the Iba Diocesan Commission on Vocations site.
+  // "name" must stay the same as the Worker in the Cloudflare dashboard.
+  "name": "commissiononvocations",
+  "compatibility_date": "2025-10-01",
+  "assets": {
+    "directory": "./public"
+  }
+}
